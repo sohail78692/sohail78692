@@ -6,8 +6,8 @@
 </a>
 
 <p align="center">
-  I'm a creative and full-stack developer in India, open to remote work.<br>
-  I make desktop apps for Windows and Mac, 3D things built entirely in code, and websites that react to you.
+  I'm a creative full-stack developer in India, open to remote work.<br>
+  I build native mobile apps, desktop apps, web apps and websites, plus 3D scenes made entirely in code.
 </p>
 
 <p align="center">
