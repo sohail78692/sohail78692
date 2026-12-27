@@ -24,6 +24,16 @@ jobs:
     timeout-minutes: 5
     
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # draws the lamp-coloured contribution graph used in the README
+      - name: generate contributions-dark.svg and contributions-light.svg
+        run: node .github/scripts/contributions.mjs ${{ github.repository_owner }} dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # generates a snake game from a github user (<github_user_name>) contributions graph, output a svg animation at <svg_out_path>
       - name: generate github-contribution-grid-snake.svg
         uses: Platane/snk/svg-only@v3
