@@ -1,12 +1,10 @@
-// Draws the contribution graph as warm lamp lights, in a dark and a light version.
+// Draws the contribution graph as a small 3D city: one block per day, taller on busier days.
 // Usage: node contributions.mjs <github-user> <output-dir>
 // Uses GITHUB_TOKEN when it is set, otherwise reads the public contributions page.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const [user, out] = process.argv.slice(2);
-const here = path.dirname(fileURLToPath(import.meta.url));
 
 async function fromApi(token) {
   const query = 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionLevel}}}}}}';
@@ -31,45 +29,37 @@ async function fromPage() {
 }
 
 const { total, days } = process.env.GITHUB_TOKEN ? await fromApi(process.env.GITHUB_TOKEN) : await fromPage();
-const font = fs.readFileSync(path.join(here, 'allura-400.woff2')).toString('base64');
 const utc = d => new Date(`${d}T00:00:00Z`);
 const first = utc(days[0].date);
 const offset = first.getUTCDay();
 
-const STEP = 15.6, TOP = 104, R = [3.1, 4.3, 5.2, 6, 6.7];
-const cells = days.map(d => {
+// One step along a week (U) and along a day (V), the block size, and the height for each level.
+const U = [15, 1.9], V = [-7, 6.4], SIZE = 0.86, HEIGHT = [2, 13, 28, 46, 68];
+const blocks = days.map(d => {
   const n = Math.round((utc(d.date) - first) / 864e5) + offset;
-  return { ...d, col: Math.floor(n / 7), row: n % 7 };
-});
-const cols = Math.max(...cells.map(c => c.col)) + 1;
-const left = (880 - (cols - 1) * STEP) / 2;
-const at = c => [(left + c.col * STEP).toFixed(1), (TOP + c.row * STEP).toFixed(1)];
+  return { level: d.level, col: Math.floor(n / 7), row: n % 7 };
+}).sort((a, b) => a.row + a.col - (b.row + b.col) || a.row - b.row); // back to front
+const cols = Math.max(...blocks.map(b => b.col)) + 1;
+const left = (880 - cols * U[0] - 7 * V[0]) / 2, top = 74;
 
-const months = [];
-for (const c of cells) {
-  const name = utc(c.date).toLocaleString('en', { month: 'short', timeZone: 'UTC' });
-  if (c.date.endsWith('-01') && c.col < cols - 1) months.push(`<text x="${at(c)[0]}" y="${TOP + 7 * STEP + 12}" text-anchor="middle">${name}</text>`);
-}
-
-function draw({ ink, mute, lights, glow }) {
-  const dots = lights.map((fill, l) => `<g fill="${fill}">${cells.filter(c => c.level === l).map(c => `<circle cx="${at(c)[0]}" cy="${at(c)[1]}" r="${R[l]}"/>`).join('')}</g>`).join('');
-  const halo = cells.filter(c => c.level > 2).map(c => `<circle cx="${at(c)[0]}" cy="${at(c)[1]}" r="${c.level === 4 ? 17 : 12}"/>`).join('');
-  const lit = cells.filter(c => c.level).map(c => `<circle cx="${at(c)[0]}" cy="${at(c)[1]}" r="${R[c.level]}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 244" role="img" aria-label="${total.toLocaleString('en')} contributions in the last year">
-<style>@font-face{font-family:Allura;src:url(data:font/woff2;base64,${font}) format('woff2')}
-.h{font:50px Allura,cursive;fill:${ink}}.m{font:14px -apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:${mute}}
-.s{animation:s 8s ease-in-out infinite}@keyframes s{0%{transform:translateX(-240px)}55%,100%{transform:translateX(900px)}}
-@media(prefers-reduced-motion:reduce){.s{animation:none;opacity:0}}</style>
-<defs><radialGradient id="g"><stop offset=".2" stop-color="${glow}" stop-opacity=".5"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
-<linearGradient id="b"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="c">${lit}</clipPath></defs>
-<text class="h" x="440" y="56" text-anchor="middle">${total.toLocaleString('en')} contributions this past year</text>
-<g fill="url(#g)">${halo}</g>${dots}
-<g clip-path="url(#c)"><rect class="s" y="${TOP - 10}" width="220" height="${7 * STEP + 10}" fill="url(#b)"/></g>
-<g class="m">${months.join('')}</g></svg>`;
+function draw(colours) {
+  const city = blocks.map(({ level, col, row }) => {
+    const x = left + col * U[0] + row * V[0], y = top + col * U[1] + row * V[1], h = HEIGHT[level];
+    const at = (u, v, z) => `${(x + SIZE * (u * U[0] + v * V[0])).toFixed(1)} ${(y + SIZE * (u * U[1] + v * V[1]) - z).toFixed(1)}`;
+    const face = (fill, ...points) => `<path fill="${fill}" d="M${points.join('L')}z"/>`;
+    const [roof, front, side] = colours[level];
+    return face(front, at(0, 1, h), at(1, 1, h), at(1, 1, 0), at(0, 1, 0))
+      + face(side, at(1, 0, h), at(1, 1, h), at(1, 1, 0), at(1, 0, 0))
+      + face(roof, at(0, 0, h), at(1, 0, h), at(1, 1, h), at(0, 1, h));
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 226" role="img" aria-label="GitHub contributions over the past year, drawn as a 3D city">${city}</svg>`;
 }
 
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, 'contributions-dark.svg'), draw({ ink: '#ffffff', mute: '#9aa4b2', glow: '#ffb84d', lights: ['#1c232e', '#6b4b1c', '#b87a26', '#f2a93b', '#ffdf9e'] }));
-fs.writeFileSync(path.join(out, 'contributions-light.svg'), draw({ ink: '#0b0d12', mute: '#59636e', glow: '#ffc766', lights: ['#e6eaef', '#ffdc9c', '#ffbd4a', '#ee9412', '#b45f06'] }));
+fs.writeFileSync(path.join(out, 'contributions-dark.svg'), draw([
+  ['#263040', '#1a2230', '#141b26'], ['#4a6fb0', '#2c4778', '#213659'], ['#5f93ea', '#3a62a8', '#2b4a80'], ['#8bb8ff', '#4f83d6', '#3a64a8'], ['#d5e6ff', '#7fb0fb', '#5a8bd8'],
+]));
+fs.writeFileSync(path.join(out, 'contributions-light.svg'), draw([
+  ['#e9edf3', '#d5dce5', '#c6cfda'], ['#bcd4fb', '#94b6ec', '#7ea2dc'], ['#8ab4f8', '#5f8fe0', '#4c7acb'], ['#5a90ee', '#356bcd', '#2857ae'], ['#2f66d0', '#1b479f', '#143781'],
+]));
 console.log(`${total} contributions, ${days.length} days`);
