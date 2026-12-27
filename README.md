@@ -24,5 +24,5 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sohail78692/sohail78692/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/sohail78692/sohail78692/output/contributions-light.svg" width="90%" alt="My GitHub contributions over the past year"></picture>
+  <a href="https://raw.githubusercontent.com/sohail78692/sohail78692/output/contributions-dark.svg" title="Open it to see the date and count of any day"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sohail78692/sohail78692/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/sohail78692/sohail78692/output/contributions-light.svg" width="90%" alt="My GitHub contributions over the past year"></picture></a>
 </p>
