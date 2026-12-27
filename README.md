@@ -1,87 +1,24 @@
-<div>
- <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=header&text=Welcome!&fontSize=70&fontColor=FFFFFF&fontAlign=50&fontAlignY=50&stroke=-&descSize=20&descAlign=50&descAlignY=50&theme=cobalt" alt="Wavy Header" style="width: 100%; display: block;">
-</div> 
-   
-# 👋 Hey, I'm **Sohail Akhtar** 
+<a href="https://sohail-studio.vercel.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Sohail Akhtar">
+</picture>
+</a>
 
-### 🚀 Student 
- 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?size=25&center=true&vCenter=true&width=600&lines=Full-Stack+Developer;AI+Enthusiast;Bot+Developer;Web+App+Builder;Always+Learning+New+Things" /> 
+  I'm a creative and full-stack developer in India. I make desktop apps for Windows and Mac,<br>
+  3D things built entirely in code, and websites that react to you.
 </p>
 
----
-  
- 
-## 🧑‍💻 About Me
-- 🎓 **Student &** passionate about building powerful and scalable applications.
-- 💡 Skilled in **JS, HTML, CSS** with interest in **AI, Bots, Web Apps**. 
-- 🔥 Always exploring new technologies & improving my craft. 
+<p align="center">
+  <a href="https://sohail-studio.vercel.app">Portfolio</a> &nbsp;&nbsp;&nbsp; <a href="https://x.com/sohail786akh">X</a> &nbsp;&nbsp;&nbsp; <a href="https://www.linkedin.com/in/sohail-akhtar-49229032a/">LinkedIn</a> &nbsp;&nbsp;&nbsp; <a href="mailto:sohail786akh@gmail.com">Email</a>
+</p>
 
----
- 
+<p align="center"><a href="https://railway-corporation.onrender.com/"><img align="top" width="100%" src="assets/railway-corporation.svg" alt="Railway Corporation: Run a 3D railway empire in the browser"></a><a href="https://qylora.pages.dev/"><img align="top" width="50%" src="assets/qylora.svg" alt="Qylora: A Dynamic Island for Windows"></a><a href="https://nimblu.pages.dev/"><img align="top" width="50%" src="assets/nimblu.svg" alt="Nimblu: A glass Dock and menu bar for Windows 11"></a><a href="https://mechanical-heart.pages.dev/"><img align="top" width="50%" src="assets/mechanical-heart.svg" alt="Mechanical Heart: A beating steampunk heart, all in code"></a><a href="https://samurai3dkeyboard.pages.dev/"><img align="top" width="50%" src="assets/samurai-keyboard.svg" alt="Samurai Keyboard: Type on it. Every key moves and clicks"></a><a href="https://luminub.pages.dev/"><img align="top" width="50%" src="assets/luminub.svg" alt="Luminub: A desktop pet that is your battery"></a><a href="https://sohail-anime3d.pages.dev/"><img align="top" width="50%" src="assets/anime-swordsman.svg" alt="Anime Swordsman: Turn, light and animate a 3D swordsman"></a></p>
 
-## 🛠️ Tech Stack & Tools I Use
-<div>
-<img src="https://skillicons.dev/icons?i=js,html,css,nodejs,nextjs,flutter,github,vscode,react,mongodb,replit,python,cpp,cs,git,docker,githubactions,bots,python,typescript,pytorch,tensorflow,ai" />
-</div>
+I mostly work with React, TypeScript, Next.js, Node.js, Tailwind CSS and Three.js. I'm open to remote work, and [email](mailto:sohail786akh@gmail.com) is the best way to reach me.
 
----
-
-## 👾 Contribution Pacman
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sohail78692/sohail78692/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sohail78692/sohail78692/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/sohail78692/sohail78692/output/pacman-contribution-graph.svg">
+  <img src="https://raw.githubusercontent.com/sohail78692/sohail78692/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my contribution graph">
 </picture>
-
-###
-
----
-
-## 🌐 Find Me Here 
-
-<p align="center">
-
-  <!-- GitHub -->
-  <a href="https://github.com/sohail78692" target="_blank">
-    <img src="https://skillicons.dev/icons?i=github" width="50"
-      style="filter: drop-shadow(0 0 8px #00ffea);" />
-  </a>
-
-  <!-- X -->
-  <a href="https://x.com/sohail786akh" target="_blank">
-    <img src="https://cdn.simpleicons.org/x/ffffff" width="50"
-      style="filter: drop-shadow(0 0 8px #00ffea);" />
-  </a>
-
-  <!-- Gmail -->
-  <a href="mailto:sohail786akh@gmail.co" target="_blank">
-    <img src="https://skillicons.dev/icons?i=gmail" width="50"
-      style="filter: drop-shadow(0 0 8px #00ffea);" />
-  </a>
-
-  <!-- Telegram -->
-  <a href="https://t.me/" target="_blank">
-    <img src="https://cdn.simpleicons.org/telegram/ffffff" width="50"
-      style="filter: drop-shadow(0 0 8px #00ffea);" />
-  </a>
-
-  <!-- Dev.to -->
-  <a href="https://dev.to/_786_sohail" target="_blank">
-    <img src="https://skillicons.dev/icons?i=devto" width="50"
-      style="filter: drop-shadow(0 0 8px #00ffea);" />
-  </a>
-
-</p>
-   
-## 💬 Quote
-> "Code isn't just instructions for computers — it's a superpower for creating the future."
-
---- 
-
-
-## 👁️ Visitors
-<div align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=sohail78692.sohail78692&"  />
-</div>
